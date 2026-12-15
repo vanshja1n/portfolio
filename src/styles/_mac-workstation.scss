@@ -1,0 +1,244 @@
+// ─── Interactive 3D Macintosh 128K Workstation Widget ─────────────────────────
+// Uses portfolio variables injected via vite.config.ts ($paper-warm, $ink-black,
+// $font-mono, $accent-burgundy, $rule-thin) plus warm broadsheet surface #F7F4EC.
+
+$mac-paper-surface: #F7F4EC;
+$mac-ink: #141413;
+$mac-signal-red: #C43B2B;
+
+.mac-workstation {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  border: $rule-thin;
+  background-color: $paper-warm;
+  padding: 0.7rem;
+  box-shadow: 2px 2px 0 rgba($ink-black, 0.08);
+  user-select: none;
+
+  @media (max-width: 768px) {
+    max-width: 340px;
+  }
+
+  @media (max-width: 480px) {
+    max-width: 300px;
+    padding: 0.55rem;
+  }
+
+  &__stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1px solid rgba($ink-black, 0.85);
+    background-color: $mac-paper-surface;
+    overflow: hidden;
+  }
+
+  &__canvas-mount {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    // CRITICAL: Constrain HiDPI WebGL canvas to 100% of its mount
+    canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+  }
+
+  &--hover-screen &__canvas-mount {
+    cursor: pointer;
+  }
+
+  &--playing &__canvas-mount {
+    cursor: crosshair;
+  }
+
+  // ── 4 Corner Registration Crosshairs (+) ────────────────────────────────────
+  &__crosshair {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+    z-index: 6;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      background-color: rgba($ink-black, 0.52);
+    }
+
+    &::before {
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      transform: translateY(-0.5px);
+    }
+
+    &::after {
+      left: 50%;
+      top: 0;
+      width: 1px;
+      height: 100%;
+      transform: translateX(-0.5px);
+    }
+
+    &--tl {
+      top: 8px;
+      left: 8px;
+    }
+
+    &--tr {
+      top: 8px;
+      right: 8px;
+    }
+
+    &--bl {
+      bottom: 30px;
+      left: 8px;
+    }
+
+    &--br {
+      bottom: 30px;
+      right: 8px;
+    }
+  }
+
+  // ── Top-Right Utility Micro-Controls ────────────────────────────────────────
+  &__controls {
+    position: absolute;
+    top: 8px;
+    right: 24px;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__ctrl-btn {
+    background: rgba($mac-paper-surface, 0.88);
+    border: 1px solid rgba($ink-black, 0.18);
+    padding: 2px 6px;
+    font-family: $font-mono;
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $ink-muted;
+    cursor: pointer;
+    transition: color 0.16s ease, border-color 0.16s ease, opacity 0.2s ease;
+
+    &:hover {
+      color: $mac-ink;
+      border-color: $mac-ink;
+    }
+
+    &--hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  // ── Bottom Inner Edge HUD Hints ─────────────────────────────────────────────
+  &__hud {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 8;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: $font-mono;
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $mac-ink;
+    background: linear-gradient(
+      to top,
+      rgba($mac-paper-surface, 0.96) 58%,
+      rgba($mac-paper-surface, 0)
+    );
+    pointer-events: none;
+  }
+
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: $mac-signal-red;
+    animation: mac-dot-pulse 2s ease-in-out infinite;
+  }
+
+  &__action-btn {
+    pointer-events: auto;
+    background: none;
+    border: none;
+    padding: 2px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: $font-mono;
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $mac-ink;
+    cursor: pointer;
+    transition: color 0.18s ease;
+
+    &:hover {
+      color: $accent-burgundy;
+    }
+  }
+
+  &__action-dot {
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  // ── Editorial Caption Row ───────────────────────────────────────────────────
+  &__caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dotted rgba($ink-black, 0.3);
+    font-family: $font-mono;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $ink-muted;
+  }
+}
+
+@keyframes mac-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
