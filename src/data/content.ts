@@ -161,31 +161,75 @@ export const projects: ProjectItem[] = [
   },
 ];
 
-export const skillGroups = [
+export interface SkillEntry {
+  name: string;
+  tag: string;
+}
+
+export interface SkillGroup {
+  number: string;
+  title: string;
+  description: string;
+  items: SkillEntry[];
+}
+
+export const skillGroups: SkillGroup[] = [
   {
-    title: 'Frontend',
-    description: 'Crafting responsive UI systems with React, TypeScript, and polished interactions.',
-    items: ['React', 'TypeScript', 'Vite', 'Material UI', 'Responsive Design'],
+    number: '01',
+    title: 'Frontend & UI Architecture',
+    description:
+      'Crafting responsive, accessible interfaces with React, TypeScript, and modern styling.',
+    items: [
+      { name: 'REACT', tag: 'FIG. 01, 06' },
+      { name: 'TYPESCRIPT', tag: 'FIG. 01, 03' },
+      { name: 'JAVASCRIPT & HTML5', tag: 'FIG. 03, 05' },
+      { name: 'TAILWIND CSS & SCSS', tag: 'FIG. 01, 06' },
+      { name: 'RESPONSIVE UI', tag: 'FIG. 03, 05' },
+    ],
   },
   {
-    title: 'Backend & APIs',
-    description: 'Building secure, scalable services with Node.js, REST APIs, and modern data flows.',
-    items: ['Node.js', 'Express.js', 'Python', 'SQL', 'REST APIs'],
+    number: '02',
+    title: 'Backend & Web Platforms',
+    description:
+      'Building full-stack SaaS platforms, APIs, cloud-synced databases, and browser portals.',
+    items: [
+      { name: 'NODE.JS & EXPRESS', tag: 'FIG. 06 · INVOICEHUB' },
+      { name: 'MONGODB', tag: 'FIG. 06 · DATABASE' },
+      { name: 'VITE & BUNDLING', tag: 'FIG. 01 · LIVE' },
+      { name: 'GAME EMBEDS & PORTAL', tag: 'FIG. 05 · BAMZO' },
+      { name: 'VERCEL DEPLOYMENT', tag: 'FIG. 02, 05, 06' },
+    ],
   },
   {
-    title: 'Product & Delivery',
-    description: 'Bridging development, design thinking, and iteration through debugging and collaboration.',
-    items: ['Git', 'GitHub', 'Figma', 'Debugging', 'Problem Solving'],
+    number: '03',
+    title: 'Native, 3D & Graphics',
+    description:
+      'Engineering native macOS apps, WebGL graphics, real-time audio, and arcade game loops.',
+    items: [
+      { name: 'SWIFT & SWIFTUI', tag: 'FIG. 02 · MACPROMPT' },
+      { name: 'SPEECH RECOGNITION', tag: 'FIG. 02 · MACOS' },
+      { name: 'THREE.JS & GLSL', tag: 'FIG. 01 · 1984 MAC' },
+      { name: 'WEB AUDIO API', tag: 'FIG. 01 · CRT CHIME' },
+      { name: 'HTML5 CANVAS & PHYSICS', tag: 'FIG. 03 · BIG GUY' },
+    ],
   },
   {
-    title: 'Design Focus',
-    description: 'Bringing a premium visual language to interfaces with strong clarity and motion.',
-    items: ['UI Systems', 'Animation', 'Accessibility', 'Teamwork', 'Communication'],
+    number: '04',
+    title: 'Quantitative & Data Systems',
+    description:
+      'Combining market data pipelines, systematic backtesting, and interactive research tools.',
+    items: [
+      { name: 'PYTHON', tag: 'FIG. 04 · PIPELINE' },
+      { name: 'PANDAS & NUMPY', tag: 'FIG. 04 · DATA' },
+      { name: 'STREAMLIT', tag: 'FIG. 04 · RESEARCH' },
+      { name: 'NSE DATA & BACKTESTING', tag: 'FIG. 04 · QUANT' },
+      { name: 'RISK & ANALYTICS', tag: 'FIG. 04 · PORTFOLIO' },
+    ],
   },
 ];
 
 export const skillsIntro =
-  'I have hands-on experience building responsive websites and full-stack web applications using React, TypeScript, Node.js, and SQL. I enjoy blending product-minded UI work with practical engineering and clear communication.';
+  'The technical foundation of this publication relies on a strict separation of concerns—utilizing modern web architecture, native Swift engineering, quantitative Python pipelines, and custom 3D graphics to deliver high-performance, accessible, and beautifully crafted products.';
 
 export const milestones = [
   {
@@ -210,8 +254,8 @@ export const navItems = [
 ];
 
 export const indexItems = [
-  { number: '01', label: "EDITOR'S NOTE", href: '#about' },
-  { number: '02', label: 'WORK', href: '#work' },
-  { number: '03', label: 'STACK', href: '#stack' },
-  { number: '04', label: 'CONTACT', href: '#contact' },
+  { number: '01', label: "EDITOR'S NOTE", tag: 'PHILOSOPHY', href: '#about' },
+  { number: '02', label: 'WORK', tag: 'SELECTED PROJECTS', href: '#work' },
+  { number: '03', label: 'STACK', tag: 'TECHNICAL INDEX', href: '#stack' },
+  { number: '04', label: 'CONTACT', tag: 'CORRESPONDENCE', href: '#contact' },
 ];

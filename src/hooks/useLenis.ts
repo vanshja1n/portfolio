@@ -4,7 +4,9 @@ import Lenis from 'lenis';
 // Singleton Lenis instance shared across the app
 let lenisInstance: Lenis | null = null;
 
-const SCROLL_OFFSET = -120;
+function getScrollOffset() {
+  return window.matchMedia('(max-width: 768px)').matches ? -56 : -120;
+}
 
 export function getLenis() {
   return lenisInstance;
@@ -14,12 +16,13 @@ export function scrollToSection(target: string | HTMLElement) {
   const element = typeof target === 'string' ? document.querySelector(target) : target;
   if (!element || !(element instanceof HTMLElement)) return;
 
+  const offset = getScrollOffset();
   if (lenisInstance) {
-    lenisInstance.scrollTo(element, { offset: SCROLL_OFFSET });
+    lenisInstance.scrollTo(element, { offset });
     return;
   }
 
-  const top = element.getBoundingClientRect().top + window.scrollY + SCROLL_OFFSET;
+  const top = element.getBoundingClientRect().top + window.scrollY + offset;
   window.scrollTo({ top, behavior: 'smooth' });
 }
 

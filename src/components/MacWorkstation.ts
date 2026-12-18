@@ -204,6 +204,9 @@ export class MacWorkstation {
     this._buildWorkstation();
     this._bindEvents();
     this._handleResize();
+    if (this.playLabelEl) {
+      this.playLabelEl.textContent = this._idlePlayLabel();
+    }
 
     this.lastFrameTime = performance.now();
     this._renderCRT(0);
@@ -307,6 +310,12 @@ export class MacWorkstation {
     if (this.resetBtn) this.resetBtn.classList.remove('mac-workstation__ctrl-btn--hidden');
   }
 
+  private _idlePlayLabel(): string {
+    return window.matchMedia('(max-width: 768px)').matches
+      ? 'TAP SCREEN TO PLAY'
+      : 'CLICK SCREEN TO PLAY';
+  }
+
   public exitGameMode(): void {
     if (this.mode !== 'playing') return;
     this.mode = 'idle';
@@ -314,7 +323,7 @@ export class MacWorkstation {
     this.targetOrbit = { ...this.defaultOrbit, radius: this.baseRadius };
     this.targetLookAt.set(0, 0, 0);
     this.root.classList.remove('mac-workstation--playing');
-    if (this.playLabelEl) this.playLabelEl.textContent = 'CLICK SCREEN TO PLAY';
+    if (this.playLabelEl) this.playLabelEl.textContent = this._idlePlayLabel();
     if (this.statusEl) this.statusEl.textContent = 'DRAG TO ORBIT';
     this._updateResetVisibility();
   }

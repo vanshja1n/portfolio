@@ -17,12 +17,15 @@ $mac-signal-red: #C43B2B;
   user-select: none;
 
   @media (max-width: 768px) {
-    max-width: 340px;
+    max-width: 380px;
+    padding: 0.55rem;
+    box-shadow: none;
+    border-color: rgba($ink-black, 0.25);
   }
 
   @media (max-width: 480px) {
-    max-width: 300px;
-    padding: 0.55rem;
+    max-width: 100%;
+    padding: 0.5rem;
   }
 
   &__stage {
@@ -126,14 +129,14 @@ $mac-signal-red: #C43B2B;
   }
 
   &__ctrl-btn {
-    background: rgba($mac-paper-surface, 0.88);
-    border: 1px solid rgba($ink-black, 0.18);
-    padding: 2px 6px;
+    background: rgba($mac-paper-surface, 0.9);
+    border: 1px solid rgba($ink-black, 0.24);
+    padding: 3px 7px;
     font-family: $font-mono;
     font-size: 0.56rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: $ink-muted;
+    color: rgba($ink-black, 0.78);
     cursor: pointer;
     transition: color 0.16s ease, border-color 0.16s ease, opacity 0.2s ease;
 
@@ -145,6 +148,17 @@ $mac-signal-red: #C43B2B;
     &--hidden {
       opacity: 0;
       pointer-events: none;
+
+      @media (max-width: 768px) {
+        opacity: 0.85;
+        pointer-events: auto;
+      }
+    }
+  }
+
+  &__desktop-only {
+    @media (max-width: 768px) {
+      display: none;
     }
   }
 
@@ -185,6 +199,21 @@ $mac-signal-red: #C43B2B;
     border-radius: 50%;
     background-color: $mac-signal-red;
     animation: mac-dot-pulse 2s ease-in-out infinite;
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__orbit-glyph {
+    display: none;
+    color: $accent-burgundy;
+    font-size: 0.85rem;
+    line-height: 1;
+
+    @media (max-width: 768px) {
+      display: inline-block;
+    }
   }
 
   &__action-btn {
@@ -228,6 +257,35 @@ $mac-signal-red: #C43B2B;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: $ink-muted;
+
+    @media (max-width: 768px) {
+      justify-content: center;
+      text-align: center;
+      border-top: none;
+      margin-top: 0.65rem;
+      padding-top: 0;
+      font-size: clamp(0.56rem, 2.5vw, 0.66rem);
+      color: rgba($ink-black, 0.65);
+    }
+  }
+
+  &__caption-desktop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__caption-mobile {
+    display: none;
+
+    @media (max-width: 768px) {
+      display: inline;
+    }
   }
 }
 

@@ -105,13 +105,6 @@ function Projects() {
                           <span className="editorial-label">Preview Coming Soon</span>
                         </div>
                       )}
-                      {hasExternalLink && (
-                        <div className="newspaper-article__image-overlay" aria-hidden="true">
-                          <span className="newspaper-article__image-badge">
-                            View Project &rarr;
-                          </span>
-                        </div>
-                      )}
                     </div>
                   </a>
                   <div className="newspaper-article__image-caption">
