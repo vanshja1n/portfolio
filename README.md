@@ -1,6 +1,6 @@
 # Vansh Jain — Portfolio
 
-> Personal portfolio and digital playground of **Vansh Jain**, a Full-Stack Software Engineer building software, products, games, and interactive experiences.
+> ### Featured on BestPortfolio · December 2026
 
 <table>
   <tr>
